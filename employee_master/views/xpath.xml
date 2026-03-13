@@ -1,0 +1,25 @@
+<odoo>
+
+    <record id="employee_master_form_inherit_wizard" model="ir.ui.view">
+        <field name="name">employee.master.form.inherit.wizard</field>
+        <field name="model">employee.master</field>
+
+        <!-- Parent View -->
+        <field name="inherit_id" ref="employee_master.view_employee_master_form"/>
+
+        <field name="arch" type="xml">
+
+            <!-- XPATH -->
+            <xpath expr="//header" position="inside">
+
+                <button name="open_family_wizard"
+                        type="object"
+                        string="Add Family"
+                        class="oe_highlight"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

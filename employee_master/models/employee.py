@@ -1,12 +1,14 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
+
 class Employee(models.Model):
     _name = 'employee.master'
     _description = 'Employee Master'
 
     name = fields.Char(string="Employee Name", required=True)
     age = fields.Integer(string="Age")
+
     gender = fields.Selection([
         ('male', 'Male'),
         ('female', 'Female')
@@ -18,7 +20,6 @@ class Employee(models.Model):
         ('fixed', 'Fixed'),
         ('flexible', 'Flexible')
     ], string="Contract Type")
-
 
     family_ids = fields.One2many(
         'employee.family',
@@ -37,3 +38,14 @@ class Employee(models.Model):
         for rec in self:
             if rec.salary > 10000:
                 raise ValidationError("Salary cannot be greater than 10000!")
+
+    # WIZARD BUTTON METHOD
+    def open_family_wizard(self):
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Family Wizard',
+            'res_model': 'family.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_employee_id': self.id}
+        }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_family_wizard_form" model="ir.ui.view">
+        <field name="name">family.wizard.form</field>
+        <field name="model">family.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Family Member">
+                <group>
+                    <field name="employee_id"/>
+                    <field name="name"/>
+                    <field name="relation"/>
+                    <field name="age"/>
+                </group>
+                <footer>
+                    <button name="action_create_family"
+                            type="object"
+                            string="Create"/>
+                    <button string="Cancel"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
